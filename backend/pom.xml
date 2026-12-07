@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.tabimate</groupId>
+  <artifactId>backend</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <modules>
+    <module>api-gateway</module>
+    <module>identity-service</module>
+    <module>tourism-service</module>
+    <module>culture-service</module>
+    <module>ai-service</module>
+    <module>itinerary-service</module>
+    <module>business-service</module>
+    <module>analytics-service</module>
+    <module>notification-service</module>
+  </modules>
+</project>

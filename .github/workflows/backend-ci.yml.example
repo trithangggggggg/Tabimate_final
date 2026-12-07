@@ -1,0 +1,43 @@
+name: Backend CI
+on:
+  pull_request:
+    paths: ["backend/**"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        service:
+          [
+            api-gateway,
+            identity-service,
+            tourism-service,
+            culture-service,
+            ai-service,
+            itinerary-service,
+            business-service,
+            analytics-service,
+            notification-service,
+          ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          SERVICE: ${{ matrix.service }}
+        run: |
+          paths=$(git diff --name-only "$BASE" HEAD -- "backend/$SERVICE/" backend/pom.xml)
+          if [ -n "$paths" ]; then echo "build=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v4
+        if: steps.changes.outputs.build == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - if: steps.changes.outputs.build == 'true'
+        run: mvn -B -ntp -f backend/${{ matrix.service }}/pom.xml verify

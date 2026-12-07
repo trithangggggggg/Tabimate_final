@@ -1,0 +1,39 @@
+name: Component image
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        type: choice
+        required: true
+        options:
+          [
+            frontend,
+            api-gateway,
+            identity-service,
+            tourism-service,
+            culture-service,
+            ai-service,
+            itinerary-service,
+            business-service,
+            analytics-service,
+            notification-service,
+          ]
+permissions:
+  contents: read
+  packages: read
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build selected image locally
+        env:
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          context="backend/$COMPONENT"
+          if [ "$COMPONENT" = frontend ]; then context=frontend; fi
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/$COMPONENT:$GITHUB_SHA"
+          docker build -t "$image" "$context"
+          # After review, grant packages:write and use a protected release job.
+          # echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          # docker push "$image"

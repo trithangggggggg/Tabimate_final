@@ -1,0 +1,89 @@
+name: tabimate-dev
+services:
+  nginx:
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+    volumes:
+      - ./infrastructure/nginx/dev/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on: [frontend, api-gateway]
+    networks: [edge]
+  frontend:
+    build: ./frontend
+    networks: [edge]
+  api-gateway:
+    build: ./backend/api-gateway
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [edge, services, cache]
+  identity-service:
+    build: ./backend/identity-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data, cache]
+  tourism-service:
+    build: ./backend/tourism-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data, cache]
+  culture-service:
+    build: ./backend/culture-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  ai-service:
+    build: ./backend/ai-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  itinerary-service:
+    build: ./backend/itinerary-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  business-service:
+    build: ./backend/business-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  analytics-service:
+    build: ./backend/analytics-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  notification-service:
+    build: ./backend/notification-service
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    networks: [services, data]
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+  redis:
+    image: redis:7.4-alpine
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD}
+    command:
+      [
+        "sh",
+        "-c",
+        'exec redis-server --requirepass "$$REDIS_PASSWORD" --appendonly yes',
+      ]
+    volumes:
+      - redis_data:/data
+    networks: [cache]
+networks:
+  edge: {}
+  services: {}
+  data:
+    internal: true
+  cache:
+    internal: true
+volumes:
+  mysql_data: {}
+  redis_data: {}

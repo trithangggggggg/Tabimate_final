@@ -1,0 +1,47 @@
+name: Component deployment plan
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        type: choice
+        required: true
+        options:
+          [
+            frontend,
+            api-gateway,
+            identity-service,
+            tourism-service,
+            culture-service,
+            ai-service,
+            itinerary-service,
+            business-service,
+            analytics-service,
+            notification-service,
+          ]
+      tag:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: ${{ false }}
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH deployment placeholder
+        run: |
+          # Verify SSH host key, validate tag and record previous digest.
+          # SSH to approved host, update only the selected component tag.
+          # docker compose -f docker-compose.prod.yml pull "$COMPONENT"
+          # docker compose -f docker-compose.prod.yml up -d --no-deps "$COMPONENT"
+          exit 1
+      - name: Smoke test placeholder
+        run: |
+          # Check the agreed readiness URL with bounded retries.
+          exit 1
+      - name: Rollback placeholder
+        if: failure()
+        run: |
+          # Restore previous digest for the selected component and recheck readiness.
+          exit 1

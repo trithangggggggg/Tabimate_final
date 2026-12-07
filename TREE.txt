@@ -1,0 +1,545 @@
+Tabimate/
+├── .dockerignore
+├── .editorconfig
+├── .env.example
+├── .github/
+│   └── workflows/
+│       ├── backend-ci.yml.example
+│       ├── cd.yml.example
+│       ├── frontend-ci.yml.example
+│       └── image-build.yml.example
+├── .gitignore
+├── README.md
+├── TREE.txt
+├── backend/
+│   ├── ai-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── ai/
+│   │       │   │               ├── AiServiceApplication.java
+│   │       │   │               ├── client/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── rag/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── service/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── tool/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── ai/
+│   │                           └── .gitkeep
+│   ├── analytics-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── analytics/
+│   │       │   │               ├── AnalyticsServiceApplication.java
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── entity/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── event/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── mapper/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── repository/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── service/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── analytics/
+│   │                           └── .gitkeep
+│   ├── api-gateway/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── gateway/
+│   │       │   │               ├── ApiGatewayApplication.java
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── security/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── gateway/
+│   │                           └── .gitkeep
+│   ├── business-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── business/
+│   │       │   │               ├── BusinessServiceApplication.java
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── entity/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── enums/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── mapper/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── repository/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── service/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── business/
+│   │                           └── .gitkeep
+│   ├── culture-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── culture/
+│   │       │   │               ├── CultureServiceApplication.java
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── entity/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── enums/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── mapper/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── repository/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── service/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── culture/
+│   │                           └── .gitkeep
+│   ├── identity-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── identity/
+│   │       │   │               ├── IdentityServiceApplication.java
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── entity/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── enums/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── mapper/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── repository/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── security/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── service/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── util/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── identity/
+│   │                           └── .gitkeep
+│   ├── itinerary-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── itinerary/
+│   │       │   │               ├── ItineraryServiceApplication.java
+│   │       │   │               ├── client/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── controller/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   ├── request/
+│   │       │   │               │   │   └── .gitkeep
+│   │       │   │               │   └── response/
+│   │       │   │               │       └── .gitkeep
+│   │       │   │               ├── entity/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── mapper/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── repository/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── service/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── itinerary/
+│   │                           └── .gitkeep
+│   ├── notification-service/
+│   │   ├── .dockerignore
+│   │   ├── Dockerfile
+│   │   ├── pom.xml
+│   │   └── src/
+│   │       ├── main/
+│   │       │   ├── java/
+│   │       │   │   └── com/
+│   │       │   │       └── tabimate/
+│   │       │   │           └── notification/
+│   │       │   │               ├── NotificationServiceApplication.java
+│   │       │   │               ├── client/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── config/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── dto/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── event/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               ├── exception/
+│   │       │   │               │   └── .gitkeep
+│   │       │   │               └── service/
+│   │       │   │                   └── .gitkeep
+│   │       │   └── resources/
+│   │       │       ├── application-dev.yml
+│   │       │       ├── application-prod.yml
+│   │       │       └── application.yml
+│   │       └── test/
+│   │           └── java/
+│   │               └── com/
+│   │                   └── tabimate/
+│   │                       └── notification/
+│   │                           └── .gitkeep
+│   ├── pom.xml
+│   └── tourism-service/
+│       ├── .dockerignore
+│       ├── Dockerfile
+│       ├── pom.xml
+│       └── src/
+│           ├── main/
+│           │   ├── java/
+│           │   │   └── com/
+│           │   │       └── tabimate/
+│           │   │           └── tourism/
+│           │   │               ├── TourismServiceApplication.java
+│           │   │               ├── config/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── controller/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── dto/
+│           │   │               │   ├── request/
+│           │   │               │   │   └── .gitkeep
+│           │   │               │   └── response/
+│           │   │               │       └── .gitkeep
+│           │   │               ├── entity/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── enums/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── exception/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── mapper/
+│           │   │               │   └── .gitkeep
+│           │   │               ├── repository/
+│           │   │               │   └── .gitkeep
+│           │   │               └── service/
+│           │   │                   └── .gitkeep
+│           │   └── resources/
+│           │       ├── application-dev.yml
+│           │       ├── application-prod.yml
+│           │       └── application.yml
+│           └── test/
+│               └── java/
+│                   └── com/
+│                       └── tabimate/
+│                           └── tourism/
+│                               └── .gitkeep
+├── database/
+│   ├── backups/
+│   │   └── .gitkeep
+│   ├── init/
+│   │   └── .gitkeep
+│   ├── migrations/
+│   │   ├── ai-service/
+│   │   │   └── .gitkeep
+│   │   ├── analytics-service/
+│   │   │   └── .gitkeep
+│   │   ├── business-service/
+│   │   │   └── .gitkeep
+│   │   ├── culture-service/
+│   │   │   └── .gitkeep
+│   │   ├── identity-service/
+│   │   │   └── .gitkeep
+│   │   ├── itinerary-service/
+│   │   │   └── .gitkeep
+│   │   ├── notification-service/
+│   │   │   └── .gitkeep
+│   │   └── tourism-service/
+│   │       └── .gitkeep
+│   ├── restore/
+│   │   └── .gitkeep
+│   └── seeds/
+│       ├── ai-service/
+│       │   └── .gitkeep
+│       ├── analytics-service/
+│       │   └── .gitkeep
+│       ├── business-service/
+│       │   └── .gitkeep
+│       ├── culture-service/
+│       │   └── .gitkeep
+│       ├── identity-service/
+│       │   └── .gitkeep
+│       ├── itinerary-service/
+│       │   └── .gitkeep
+│       ├── notification-service/
+│       │   └── .gitkeep
+│       └── tourism-service/
+│           └── .gitkeep
+├── docker-compose.prod.yml
+├── docker-compose.yml
+├── docs/
+│   ├── DOCS_01_PROJECT_OVERVIEW.md
+│   ├── ai/
+│   │   ├── DOCS_11_AI_ARCHITECTURE.md
+│   │   └── DOCS_12_RAG_ARCHITECTURE.md
+│   ├── api/
+│   │   └── DOCS_10_API_SPECIFICATION.md
+│   ├── architecture/
+│   │   ├── DOCS_07_SYSTEM_ARCHITECTURE.md
+│   │   └── DOCS_08_MICROSERVICES_ARCHITECTURE.md
+│   ├── database/
+│   │   └── DOCS_09_DATABASE_DESIGN.md
+│   ├── decisions/
+│   │   └── DOCS_20_TECHNICAL_DECISIONS_ADR.md
+│   ├── deployment/
+│   │   ├── DOCS_15_DEPLOYMENT.md
+│   │   └── DOCS_16_CI_CD.md
+│   ├── diagrams/
+│   │   └── DOCS_21_DIAGRAMS.md
+│   ├── project-management/
+│   │   ├── DOCS_17_GIT_WORKFLOW.md
+│   │   ├── DOCS_18_SPRINT_PLANNING.md
+│   │   └── DOCS_19_MEETING_NOTES.md
+│   ├── requirements/
+│   │   ├── DOCS_02_BUSINESS_REQUIREMENTS.md
+│   │   ├── DOCS_03_FUNCTIONAL_REQUIREMENTS.md
+│   │   ├── DOCS_04_NON_FUNCTIONAL_REQUIREMENTS.md
+│   │   ├── DOCS_05_USER_STORIES.md
+│   │   └── DOCS_06_USE_CASES.md
+│   ├── security/
+│   │   └── DOCS_13_SECURITY.md
+│   └── testing/
+│       └── DOCS_14_TESTING.md
+├── frontend/
+│   ├── .dockerignore
+│   ├── .prettierignore
+│   ├── .prettierrc.json
+│   ├── Dockerfile
+│   ├── default.conf
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── public/
+│   │   └── .gitkeep
+│   ├── src/
+│   │   ├── api/
+│   │   │   └── services/
+│   │   │       └── .gitkeep
+│   │   ├── app/
+│   │   │   └── .gitkeep
+│   │   ├── assets/
+│   │   │   └── images/
+│   │   │       └── .gitkeep
+│   │   ├── components/
+│   │   │   ├── admin/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── business/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── common/
+│   │   │   │   └── .gitkeep
+│   │   │   └── traveler/
+│   │   │       └── .gitkeep
+│   │   ├── features/
+│   │   │   ├── admin/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── analytics/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── auth/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── business/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── chatbot/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── culture/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── itinerary/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── tourism/
+│   │   │   │   └── .gitkeep
+│   │   │   └── user/
+│   │   │       └── .gitkeep
+│   │   ├── hooks/
+│   │   │   └── .gitkeep
+│   │   ├── layouts/
+│   │   │   ├── admin/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── business/
+│   │   │   │   └── .gitkeep
+│   │   │   └── traveler/
+│   │   │       └── .gitkeep
+│   │   ├── locales/
+│   │   │   ├── en/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── ja/
+│   │   │   │   └── .gitkeep
+│   │   │   └── vi/
+│   │   │       └── .gitkeep
+│   │   ├── main.tsx
+│   │   ├── pages/
+│   │   │   ├── admin/
+│   │   │   │   └── .gitkeep
+│   │   │   ├── business/
+│   │   │   │   └── .gitkeep
+│   │   │   └── traveler/
+│   │   │       └── .gitkeep
+│   │   ├── routes/
+│   │   │   └── .gitkeep
+│   │   ├── services/
+│   │   │   └── .gitkeep
+│   │   ├── styles/
+│   │   │   └── .gitkeep
+│   │   └── utils/
+│   │       └── .gitkeep
+│   ├── tsconfig.json
+│   └── vite.config.ts
+└── infrastructure/
+    ├── docker/
+    │   ├── mysql/
+    │   │   └── .gitkeep
+    │   └── redis/
+    │       └── .gitkeep
+    ├── monitoring/
+    │   └── .gitkeep
+    ├── nginx/
+    │   ├── dev/
+    │   │   └── default.conf
+    │   └── prod/
+    │       └── default.conf
+    └── scripts/
+        └── .gitkeep
